@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!-- next-header -->
 
 ## [Unreleased] - ReleaseDate
+
+## [0.3.4] - 2026-12-22
 ### Fixed
 - **BREAKING**: `Idr` and `VacantEntry` methods now require `T: Send` to address a soundness issue fixed in `sdd` v4.9.1 ([#3]).
 
@@ -67,7 +69,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feuer Frei!
 
 <!-- next-url -->
-[Unreleased]: https://github.com/loyd/idr-ebr/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/loyd/idr-ebr/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/loyd/idr-ebr/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/loyd/idr-ebr/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/loyd/idr-ebr/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/loyd/idr-ebr/compare/v0.3.0...v0.3.1

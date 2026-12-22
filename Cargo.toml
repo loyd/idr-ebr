@@ -1,6 +1,6 @@
 [package]
 name = "idr-ebr"
-version = "0.3.3"
+version = "0.3.4"
 edition = "2024"
 authors = ["Paul Loyd <pavelko95@gmail.com>"]
 readme = "README.md"
@@ -9,7 +9,6 @@ keywords = ["idr", "ebr", "slab", "lock-free", "wait-free"]
 categories = ["data-structures", "concurrency"]
 description = "An efficient concurrent ID to object resolver"
 documentation = "https://docs.rs/idr-ebr/"
-homepage = "https://github.com/loyd/idr-ebr"
 repository = "https://github.com/loyd/idr-ebr"
 rust-version = "1.85.0" # update CI if changed
 
