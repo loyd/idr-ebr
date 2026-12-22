@@ -31,18 +31,6 @@ impl<T: 'static, C: Config> Slot<T, C> {
         }
     }
 
-    pub(crate) fn init(&self, value: T) {
-        let _track = self.exclusive.ensure();
-        let pair = (Some(sdd::Shared::new(value)), sdd::Tag::None);
-
-        // It's impossible to reach this point for the same slot concurrently.
-        // Thus, we can use `swap` (`xchgl` on x86-64) here as a cheaper alternative to
-        // `compare_exchange` (`lock cmpxchgl` on x86-64).
-        // NOTE: `sdd::AtomicShared` doesn't support `store()`.
-        let (old_data, _) = self.data.swap(pair, Ordering::Release);
-        debug_assert!(old_data.is_none());
-    }
-
     pub(crate) fn uninit(&self, key: Key) -> bool {
         // For now, `impl Drop for Shared` uses a special guard, which doesn't clean up.
         // It can cause OOM if a thread is alive for a long time and doesn't use a
@@ -111,5 +99,19 @@ impl<T: 'static, C: Config> Slot<T, C> {
         }
 
         data
+    }
+}
+
+impl<T: Send + 'static, C: Config> Slot<T, C> {
+    pub(crate) fn init(&self, value: T) {
+        let _track = self.exclusive.ensure();
+        let pair = (Some(sdd::Shared::new(value)), sdd::Tag::None);
+
+        // It's impossible to reach this point for the same slot concurrently.
+        // Thus, we can use `swap` (`xchgl` on x86-64) here as a cheaper alternative to
+        // `compare_exchange` (`lock cmpxchgl` on x86-64).
+        // NOTE: `sdd::AtomicShared` doesn't support `store()`.
+        let (old_data, _) = self.data.swap(pair, Ordering::Release);
+        debug_assert!(old_data.is_none());
     }
 }

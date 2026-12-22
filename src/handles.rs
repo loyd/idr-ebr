@@ -24,7 +24,7 @@ pub struct VacantEntry<'s, T: 'static, C: Config> {
     key: Key,
 }
 
-impl<'s, T: 'static, C: Config> VacantEntry<'s, T, C> {
+impl<'s, T: Send + 'static, C: Config> VacantEntry<'s, T, C> {
     pub(crate) fn new(page: &'s Page<T, C>, slot: &'s Slot<T, C>, key: Key) -> Self {
         Self { page, slot, key }
     }
